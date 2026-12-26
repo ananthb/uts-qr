@@ -4,4 +4,5 @@ node_modules
 
 # Elm output
 /public/app.js
+/public/qr.js
 .direnv
