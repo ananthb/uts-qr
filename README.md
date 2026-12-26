@@ -1,18 +1,18 @@
 # UTS QR Code Generator
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ananthb/uts-qr)
+[Open the QR generator](https://ananthb.github.io/uts-qr/).
 
 ## Build
 
-Install [Elm](https://elm-lang.org/).
-Run `elm make` to build the project.
+Use Node.js 24 to install the dependencies and build the site.
 
 ```console
-$ elm make src/Main.elm --output=public/app.js
-Success! Compiled 1 module.
-
-    Main ─> public/app.js
-
+npm ci
+npm run build
 ```
 
 Serve the `public` directory using a web server.
+
+The browser generates demonstration QR codes locally. GitHub Pages serves the
+static site at https://ananthb.github.io/uts-qr/.
+The optional functions in `functions/` require a separate server deployment.

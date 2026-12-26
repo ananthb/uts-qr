@@ -10,6 +10,8 @@ import Element.Border as Border
 import Element.Font as Font
 import Element.Input as Input
 import Element.Region as Region
+import Html
+import Html.Attributes as Attributes
 import Task
 import Url
 import Url.Builder
@@ -379,12 +381,12 @@ viewQrCode model =
     in
     if hasAllParams then
         let
-            qrUrl =
-                Url.Builder.absolute [ "genqr" ]
-                    [ Url.Builder.string "name" model.name
-                    , Url.Builder.string "code" model.code
-                    , Url.Builder.string "latitude" model.latitude
-                    , Url.Builder.string "longitude" model.longitude
+            station =
+                String.join ":"
+                    [ String.toUpper model.name
+                    , String.toUpper model.code
+                    , model.latitude
+                    , model.longitude
                     ]
         in
         Element.column
@@ -392,21 +394,21 @@ viewQrCode model =
             , centerX
             , padding 20
             ]
-            [ Element.image
-                [ Element.width (Element.px 200)
-                , Element.height (Element.px 200)
-                , centerX
-                ]
-                { src = qrUrl
-                , description = "QR Code for " ++ model.name ++ " (" ++ model.code ++ ")"
-                }
+            [ Element.html
+                (Html.node "station-qr"
+                    [ Attributes.attribute "station" station
+                    , Attributes.attribute "role" "img"
+                    , Attributes.attribute "aria-label" ("QR Code for " ++ model.name ++ " (" ++ model.code ++ ")")
+                    ]
+                    []
+                )
             , Element.paragraph
                 [ Font.size 12
                 , Font.color grey
                 , Font.center
                 , centerX
                 ]
-                [ text ("Scan this QR code in the UTS app to book tickets from " ++ model.name ++ ".") ]
+                [ text ("Demonstration QR code for " ++ model.name ++ ".") ]
             ]
 
     else
@@ -440,7 +442,7 @@ viewFooter =
             [ text "Made with ❤️ by "
             , Element.newTabLink
                 linkAttrs
-                { url = "https://devhuman.net"
+                { url = "https://ananthb.github.io/"
                 , label = text "Ananth"
                 }
             , text "."
