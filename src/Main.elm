@@ -439,15 +439,6 @@ viewFooter =
         , centerX
         ]
         [ Element.row [ centerX ]
-            [ text "Made with ❤️ by "
-            , Element.newTabLink
-                linkAttrs
-                { url = "https://ananthb.github.io/"
-                , label = text "Ananth"
-                }
-            , text "."
-            ]
-        , Element.row [ centerX ]
             [ text "View the source at "
             , Element.newTabLink
                 linkAttrs
